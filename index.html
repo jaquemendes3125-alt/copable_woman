@@ -61,22 +61,22 @@
     </div>
 </div>
 
-<!-- 🎤 Tela Voz -->
+<!-- 🎤 Tela Voz — TODAS FEMININAS -->
 <div id="screen-voice" class="screen">
     <div class="center">
         <div class="box">
-            <h2>🎤 Escolha a Voz Guia</h2>
+            <h2>🎤 Escolha a Voz Guia — Vozes Femininas</h2>
             <div class="voice-option" data-v="calma" onclick="pickVoice(this)">
-                <h3>🌿 Sofia — A Estratégica</h3>
-                <p>Tom firme, pausado, maduro — lógica e foco</p>
+                <h3> Sofia — A Estratégica</h3>
+                <p>Voz feminina, tom firme, pausado, maduro — lógica e foco</p>
             </div>
             <div class="voice-option" data-v="forte" onclick="pickVoice(this)">
-                <h3>🔥 Helena — A Altiva</h3>
-                <p>Tom enérgico, desafiador — força e coragem</p>
+                <h3> Helena — A Altiva</h3>
+                <p>Voz feminina, tom enérgico, decidido — força e coragem</p>
             </div>
             <div class="voice-option" data-v="profunda" onclick="pickVoice(this)">
-                <h3>🎙️ Clara — A Acolhedora</h3>
-                <p>Tom suave, caloroso — paz e acolhimento</p>
+                <h3> Clara — A Acolhedoura</h3>
+                <p>Voz feminina, tom suave, caloroso — paz e acolhimento</p>
             </div>
             <button id="btn-continue" onclick="goMain()" style="opacity:0.5; pointer-events:none;">Continuar →</button>
         </div>
@@ -86,14 +86,15 @@
 <!-- 📖 Tela Principal -->
 <div id="screen-main" class="screen">
     <header>
-        <p class="tag">90 Dias de Blindagem Mental</p>
+        <p class="tag">Reconstrução Mental</p>
         <h1>Capable Man</h1>
         <p class="day">Dia <span id="dia-num">1</span> de 90</p>
         <div class="bar"><div id="barra-fill" class="fill"></div></div>
     </header>
     <div class="card">
         <span id="fase-tag" class="phase p1">Fase 1 — Alívio e Validação</span>
-        <img id="img-frases" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop" alt="">
+        <!-- ✅ IMAGEM FEMININA — Voz Guia de Retaguarda -->
+        <img id="img-frases" src="https://images.unsplash.com/photo-1580489944-7938524edf98?w=600&h=400&fit=crop" alt="Voz Guia — Mulher, Retaguarda e Suporte">
         <p id="texto-frases" class="text"></p>
         <div class="ctrls">
             <button class="btn-small" onclick="falar()">🔊 Ouvir</button>
@@ -110,11 +111,11 @@
 const SENHA = "mente_forte";
 let vozEscolhida = null;
 let diaAtual = 1;
+let utteranceAtual = null;
 
-// 📚 Contrução Mental
-// Neurobiologia do estresse, validação operacional, dopamina, ocitocina, retaguarda e potência
+// 📚 Mente Positiva
 const frases = [
-    // === FASE 1: ALÍVIO E VALIDAÇÃO — Dias 1-30 | Reduzir cortisol, criar zona de segurança ===
+    // === FASE 1: ALÍVIO E VALIDAÇÃO — Dias 1-30 ===
     { t:"Percebi que o seu dia foi pesado. Não precisa me contar nada agora se não quiser. Toma um banho, descansa a cabeça e saiba que estou aqui com você para o que der e vier.", f:1 },
     { t:"O mundo lá fora exige que você seja infalível o tempo todo. Aqui dentro, você não precisa fingir que tem todas as respostas. Baixa a guarda — este é o seu lugar de paz.", f:1 },
     { t:"O seu silêncio não é indiferença. É o peso de carregar tudo sem poder baixar a guarda. Pode baixar agora — aqui não há julgamento, só há descanso.", f:1 },
@@ -145,140 +146,145 @@ const frases = [
     { t:"Você não precisa ser o esteio o tempo todo. Até a coluna precisa descansar. Você também. Hoje, deixa que eu seguro a retaguarda. Você só precisa ser cuidado.", f:1 },
     { t:"Não tem vergonha em admitir que está difícil. Tem coragem. E poucos têm essa coragem. A maioria finge. Você escolhe ser real. E isso é força de verdade.", f:1 },
     { t:"Fim da primeira fase. Você aprendeu a baixar a guarda e a reconhecer que sentir não é fraqueza. O cortisol já baixou. Agora, começamos a reconstruir. Você está pronto.", f:1 },
-
-    // === FASE 2: RECONSTRUÇÃO E VALIDAÇÃO — Dias 31-60 | Dopamina, autoeficácia, parceria ===
-    { t:"Eu vi o quanto você se dedicou para resolver aquele problema difícil. Parabéns pela sua persistência. Isso é o que te diferencia — você não desiste, mesmo quando é difícil. E isso merece ser reconhecido.", f:2 },
-    { t:"Sei que o cenário agora está difícil, mas eu confio na sua capacidade de resolver isso. Eu já te vi passar por coisas piores e você deu a volta por cima. Nós somos uma equipe. O que você decidir, eu assino embaixo.", f:2 },
-    { t:"Você não está jogando sozinho. Eu estou aqui. O cenário pode estar difícil, mas nós vamos dar um jeito nisso juntos. Saber que tem retaguarda segura te dá a coragem para avançar sem medo.", f:2 },
-    { t:"Dá o seu melhor lá fora, porque aqui dentro a sua retaguarda está segura e em paz. Não precisa se preocupar com o que acontece aqui — eu cuido. Você só precisa focar no seu trabalho e em você.", f:2 },
-    { t:"Eu tenho uma admiração gigante pelo homem focado e trabalhador que você é. Ver o seu esforço todos os dias me dá uma segurança enorme. Você cuida muito bem de nós, e eu cuido de você. Isso é parceria.", f:2 },
-    { t:"Você se preparou para isso. Confia na sua inteligência, porque eu assino embaixo das suas decisões. O mundo pode duvidar, mas eu não — eu conheço a sua capacidade. E isso é o que importa.", f:2 },
-    { t:"Olha o que você já construiu e de onde você saiu. Você é um vencedor, nunca se esqueça disso. A sua história prova que você é capaz de superar qualquer obstáculo. Não deixe que um momento apague toda a sua trajetória.", f:2 },
-    { t:"Pode focar no seu objetivo hoje. Daqui de casa e do nosso bem-estar eu estou cuidando com todo amor. O seu único papel lá fora é batalhar — aqui, você só precisa ser recebido com carinho.", f:2 },
-    { t:"O seu esforço diário não passa despercebido. Eu vejo cada detalhe, cada sacrifício, cada vez que acorda cedo para dar o melhor. Obrigado por ser esse homem. Você é admirado e valorizado. E isso gera mais força.", f:2 },
-    { t:"Você não precisa ser perfeito. Precisa ser presente e firme. E isso já é mais do que suficiente. A perfeição é uma ilusão — a integridade é real. E você tem integridade de sobra. Isso é o que conta.", f:2 },
-    { t:"Cada batalha que você enfrentou te moldou. Não para te quebrar, mas para te tornar mais sólido. O que te feriu não te define — o que você fez com a dor, sim. E você transformou em força. Isso é crescimento.", f:2 },
-    { t:"Você é mais forte do que pensa. E o mais impressionante: não precisa provar isso para ninguém. A sua consciência já sabe quem você é. E isso basta. O aplauso dos outros passa — a certeza de si mesmo permanece.", f:2 },
-    { t:"O erro não te define. A forma como se levanta depois dele, sim. E você sempre se levanta. Isso é o que faz de você um homem de verdade. Quem nunca erra, nunca cresce. Quem se levanta, se fortalece.", f:2 },
-    { t:"Não compare a sua jornada com a de ninguém. A sua luta é única — e a sua vitória também será. O seu tempo funciona no ritmo que precisa. Confia no processo. O caminho certo não é o mais rápido — é o seu.", f:2 },
-    { t:"A verdadeira força é saber quando pedir ajuda. E isso não diminui quem você é — amplia. Nenhum homem constrói impérios sozinho. Reconhecer isso é sinal de maturidade, não de fraqueza.", f:2 },
-    { t:"Você já percorreu um caminho enorme. Não subestime o quanto cresceu, mesmo sem perceber. Cada passo, cada dia, cada esforço — tudo isso te tornou o homem que é hoje. E esse homem é muito mais forte do que o de antes.", f:2 },
-    { t:"Não deixe que o medo do futuro apague a força do que você já construiu até aqui. Você tem base sólida, tem história, tem capacidade. O futuro se constrói com o que você já é — não com o que teme.", f:2 },
-    { t:"Você não precisa de plateia para ser forte. A sua consciência já sabe quem você é. E isso basta. Quem precisa de aprovação externa ainda não se encontrou. Você já se encontrou. E isso é paz.", f:2 },
-    { t:"Cair é humano. Se levantar é homem. E você faz isso todos os dias, mesmo sem aplausos. Isso é nobreza de espírito — seguir mesmo quando ninguém está olhando. E isso é o que realmente importa.", f:2 },
-    { t:"A sua mente é o seu maior campo de batalha. E você está aprendendo a comandá-la, não a ser comandado por ela. Quando você domina os seus pensamentos, nenhum desafio externo te domina. E isso é o verdadeiro poder.", f:2 },
-    { t:"Você não é o seu passado. É o que escolhe fazer hoje. E todos os dias você escolhe seguir. Isso é coragem. E a coragem, repetida todos os dias, se transforma em força inabalável. Você está construindo isso agora.", f:2 },
-    { t:"Resiliência não é nunca cansar. É cansar, descansar e recomeçar. Isso é o que você faz de melhor. E cada vez que recomeça, volta mais forte do que antes. O cansaço não é derrota — é combustível para a próxima etapa.", f:2 },
-    { t:"Você tem dentro de si mais força do que imagina. E está descobrindo isso agora, um dia de cada vez. Não se apresse — o fortalecimento leva tempo, mas está acontecendo. E quando menos perceber, será inabalável.", f:2 },
-    { t:"Não se cobre por ainda estar em processo. A construção de um homem sólido leva tempo. E está valendo a pena. Cada dia, cada reflexão, cada pequena vitória — tudo isso está te formando. E o resultado será sólido.", f:2 },
-    { t:"Você não precisa ter tudo resolvido para seguir. Só precisa dar o próximo passo. E isso já é suficiente. O caminho se faz caminhando, não pensando em caminhar. Dá o passo. O resto aparece no caminho.", f:2 },
-    { t:"A sua integridade vale mais do que qualquer vitória. E você está construindo isso, todos os dias, em silêncio. O sucesso sem caráter é vazio. O sucesso com integridade é duradouro. E você está construindo algo que dura.", f:2 },
-    { t:"Você já superou dias muito mais difíceis do que este. Confia na sua capacidade de resistir. Você é mais forte do que qualquer problema que apareça hoje. Isso não é otimismo — é conhecimento da sua própria história. E a sua história prova que você vence.", f:2 },
-    { t:"O seu valor não está no que possui, mas no que é. E isso ninguém pode tirar. Dinheiro vai e vem, status muda — mas o homem que você é, isso permanece. E esse homem é valioso além de qualquer medida.", f:2 },
-    { t:"Continue. Mesmo devagar. Mesmo sem ver o fim. A direção certa já é vitória. Você está no caminho certo. E o fato de não ter desistido já prova isso. Cada dia é uma escolha. E você escolhe seguir.", f:2 },
-    { t:"Fim da segunda fase. Você reconstruiu a sua base. A dopamina e a confiança estão restabelecidas. Agora, entra na fase de viver com propósito, potência e liderança sobre si mesmo.", f:2 },
-
-    // === FASE 3: POTÊNCIA E LIDERANÇA — Dias 61-90 | Liderança, propósito, comando da própria mente ===
-    { t:"Agora você sabe: ser forte também é ser leve. Você não precisa carregar o mundo para ser um homem de valor. A verdadeira força é saber o que deixar para trás e o que levar adiante. E você já sabe diferenciar um do outro.", f:3 },
-    { t:"Você não é mais vítima das circunstâncias. É o comandante da sua reação. E isso é poder real. O mundo pode te pressionar, mas a sua resposta — essa você controla por completo. E ninguém pode tirar isso de você.", f:3 },
-    { t:"A sua tranquilidade mental é a sua maior força. Ninguém pode tirar isso de você, se você não permitir. A paz interior não é fraqueza — é o estado de quem domina a si mesmo. E quem se domina, ninguém o domina.", f:3 },
-    { t:"Você aprendeu a sentir sem se perder. Agora, aprende a viver sem se cobrar tanto. Você já provou o seu valor — não precisa mais provar para ninguém, nem para si mesmo. Agora, vive. E viver sem cobrança é a maior força que existe.", f:3 },
-    { t:"O seu propósito não é ser perfeito. É ser presente, íntegro e firme. Isso já é suficiente. O mundo não precisa de mais homens perfeitos — precisa de homens reais, consistentes e leais. E você é exatamente isso.", f:3 },
-    { t:"Você não precisa provar mais nada para ninguém. A sua consciência tranquila é a melhor medalha. O reconhecimento alheio é passageiro — o respeito a si mesmo é eterno. E você tem esse respeito. Isso é tudo.", f:3 },
-    { t:"Hoje você não reage — você decide. E essa diferença é o que separa o reagente do líder. Quem reage é levado pelas circunstâncias. Quem decide, constrói o próprio caminho. E você decidiu. Isso é comando sobre si mesmo.", f:3 },
-    { t:"Você construiu uma mente blindada. Não para se fechar, mas para resistir ao que não te serve. Críticas infundadas, pressões desnecessárias, comparações vazias — nada disso entra mais. Você tem filtro. E esse filtro é a sua força.", f:3 },
-    { t:"O homem que você se tornou não foge da dor — ele a transforma em sabedoria. E isso é maturidade. A dor não precisa te definir — pode te ensinar. E você aprendeu. Cada desafio foi uma lição. E hoje você é mais sábio.", f:3 },
-    { t:"Você não precisa de aplausos para saber o seu valor. O silêncio também sabe. E isso é paz. Você não depende do olhar do outro para saber quem é. Você sabe. E isso basta. A aprovação mais importante é a sua própria.", f:3 },
-    { t:"A sua força agora é calma. Não precisa gritar, não precisa provar. Ela simplesmente existe. A força barulhenta é frágil — a força silenciosa é inabalável. E a sua é silenciosa e firme. Ninguém precisa saber — você sabe.", f:3 },
-    { t:"Você percorreu 60 dias de reconstrução. Isso não é pouca coisa. Isso é determinação. Isso é homem. Poucos percorrem esse caminho — a maioria nunca para para olhar para dentro. Você fez. E isso te diferencia de todos os outros.", f:3 },
-    { t:"Não deixe que ninguém diminua a sua jornada. Você lutou, caiu, se levantou, reavaliou, ajustou e seguiu. Isso é nobreza de espírito. E poucos têm essa coragem. O caminho foi seu, e ninguém pode mensurar o quanto cresceu nele.", f:3 },
-    { t:"Agora você entendeu: verdadeira força é controlar a si mesmo. Não é dominar os outros, é dominar a própria reação. Quem se domina, ninguém o domina. E isso é liberdade. A maior liberdade que existe é a de controlar a própria mente.", f:3 },
-    { t:"Você não está mais lutando contra si mesmo. Está caminhando com quem você é. E isso é liberdade. Aceitar-se não é acomodação — é a base de todo crescimento real. E você está crescendo de verdade, sem mais conflitos internos.", f:3 },
-    { t:"O seu melhor ainda está por vir. Não porque será fácil, mas porque você agora é mais forte para enfrentar. Os desafios não mudam de tamanho — o que mudou é a sua capacidade de enfrentá-los. E ela cresceu muito. Você está pronto para qualquer coisa.", f:3 },
-    { t:"Você não precisa ser o mais forte da sala. Precisa ser o mais equilibrado. E isso vale mais do que qualquer força bruta. A estabilidade emocional é a força mais rara e mais poderosa que existe. E você a construiu. Poucos chegam aqui — você chegou.", f:3 },
-    { t:"A paz que você busca não está fora de você — foi construída dentro de você, um dia de cada vez. Ninguém te deu isso — você conquistou. E ninguém pode tirar. Essa paz é a sua maior arma contra o mundo caótico. E ela está sempre com você.", f:3 },
-    { t:"Você é o mesmo homem que antes, mas com uma diferença: agora sabe que pode contar consigo mesmo. Isso muda tudo. A maior segurança que um homem pode ter é confiar no próprio caráter e na própria capacidade. E você tem essa confiança. Nada mais importa.", f:3 },
-    { t:"Não tema os desafios. Eles não existem para te quebrar — existem para te mostrar o quanto cresceu. Cada desafio é apenas um teste do quanto você já evoluiu. E você passou em todos até aqui. O próximo também vai passar. Você é maior do que qualquer problema.", f:3 },
-    { t:"Você não precisa ser infalível. Precisa ser humano, íntegro e firme. E isso é o que faz de você um homem de verdade. A falha não é o fim — é parte do caminho. E você sabe disso agora. Não precisa mais fingir que nunca erra. Precisa ser real. E ser real é poder.", f:3 },
-    { t:"A sua jornada não termina aqui. Mas hoje, você pode olhar para trás e dizer: eu cresci. E isso é vitória. Poucos param para crescer — a maioria só corre para lugar nenhum. Você correu para dentro e encontrou a si mesmo. E essa é a maior conquista de todas.", f:3 },
-    { t:"Você aprendeu a se respeitar. E quando um homem se respeita, o mundo o respeita também. Não por medo, mas por reconhecimento. O respeito próprio atrai o respeito alheio. E você tem o primeiro. O resto vem como consequência natural.", f:3 },
-    { t:"Não se perca no que os outros esperam de você. Encontre-se no que você sabe ser verdadeiro. E isso é guia. A opinião alheia é ruído — a sua consciência é a verdade. Ouça a verdade. Ela nunca te trai.", f:3 },
-    { t:"Você é responsável por si mesmo primeiro. Não por egoísmo — mas para poder estar presente para quem ama. Um homem sem base não consegue sustentar ninguém. Agora você tem base. E isso te torna melhor para todos ao seu redor. Fortalecer-se não é egoísmo — é responsabilidade.", f:3 },
-    { t:"Hoje você pode dizer: eu conheço a mim mesmo. E isso é o maior poder que um homem pode conquistar. Conhecer as próprias forças, limites e motivações — isso é sabedoria. E a sabedoria é a maior vantagem competitiva que existe. Poucos a têm. Você tem.", f:3 },
-    { t:"Os próximos dias não serão mais fáceis — mas você será mais forte. E isso faz toda a diferença. O mundo continua o mesmo — o que mudou foi o homem que o enfrenta. E esse homem está preparado. Nada o surpreende. Nada o destrói. Ele resiste, adapta e avança.", f:3 },
-    { t:"Você está caminhando para frente e estou ao seu lado. E isso é paz mental. A luta interna acabou. Agora, há aliança entre o que você sente, pensa e faz. Um  homem unificado consigo. Você é imbatível.", f:3 },
-    { t:"O homem que você é agora. Um homem blindado, íntegro e firme. Isso é o que você construiu.", f:3 },
-    { t:"Você se levanta com a mente blindada. O comando é todo seu. Vá e lidere. Você está pronto.", f:3 },
+    
+    // === FASE 2: RECONSTRUÇÃO E CONFIANÇA — Dias 31-60 ===
+    { t:"Agora que você já sabe que pode descansar sem culpa, vamos reconstruir. Um passo de cada vez. Sem pressa. Sem cobrança. Só progresso.", f:2 },
+    { t:"A confiança não volta de uma hora para outra. Ela volta em pequenas vitórias, em cada escolha que você faz de seguir em frente. E cada uma delas conta.", f:2 },
+    { t:"Você não precisa ser perfeito para ser confiável. Precisa ser presente. Precise ser constante. E isso você já é.", f:2 },
+    { t:"O cérebro começa a liberar dopamina quando você cumpre o que promete para si mesmo. Começa pequeno. Cumpre para você. O resto vem depois.", f:2 },
+    { t:"Erro não é falha. É dado de aprendizado. Quem nunca erra, nunca tenta. E quem nunca tenta, nunca cresce. Você está crescendo.", f:2 },
+    { t:"A sua força não está em nunca cair. Está em sempre se levantar. E você já se levantou tantas vezes. Isso não é sorte — é resistência. É você.", f:2 },
+    { t:"Você não precisa provar nada para ninguém. Só precisa ser fiel a si mesmo. E isso já é mais do que suficiente.", f:2 },
+    { t:"Cada escolha que você faz de continuar, mesmo quando dói, é um tijolo na nova base que estamos construindo. Essa base é sólida. É sua.", f:2 },
+    { t:"A confiança vem da ação, não do pensamento. Faz uma coisa hoje que te aproxime de quem quer ser. E já estará mais perto do que ontem.", f:2 },
+    { t:"Você não precisa saber tudo para seguir em frente. Precisa apenas dar o próximo passo. E o próximo passo sempre existe. Sempre.", f:2 },
+    { t:"O passado não define o seu futuro. Ele ensina como construir melhor daqui para frente. Você não está condenado pelo que aconteceu. Você está livre para escolher agora.", f:2 },
+    { t:"A nova força não é a força de antes. É uma força mais calma, mais sábia, mais estável. Essa força não se esgota. Ela se renova. É essa que está crescendo dentro de você.", f:2 },
+    { t:"Você já superou coisas que achava impossíveis. Se conseguiu antes, consegue de novo. E agora, com mais sabedoria. Com mais calma. Com mais você.", f:2 },
+    { t:"A confiança não é ausência de medo. É seguir em frente mesmo com medo. E você tem feito isso todos os dias. Isso é coragem de verdade.", f:2 },
+    { t:"Cada pequena conquista é importante. Não subestime o que parece pequeno. É de pequenas coisas que se constroem as grandes mudanças. Você está no caminho.", f:2 },
+    { t:"Você não precisa ser o mesmo de antes. Pode ser melhor. Mais inteiro. Mais humano. Mais você. E isso é a maior vitória de todas.", f:2 },
+    { t:"A sua palavra tem peso. Quando você diz que vai fazer, e faz, você fortalece a sua própria confiança. Começa consigo. O resto vem.", f:2 },
+    { t:"Não compare o seu progresso com o de ninguém. O seu tempo é o seu tempo. E ele é perfeito para você. Avança no seu ritmo. Sem pressa.", f:2 },
+    { t:"Cada dia que passa é uma oportunidade de ser um pouco mais quem você quer ser. E você tem aproveitado. Isso basta.", f:2 },
+    { t:"A reconstrução não é linear. Tem dias que avançamos, tem dias que parece que voltamos. Mas voltar não é perder. É descansar para avançar mais forte.", f:2 },
+    { t:"Você não está sozinho nessa reconstrução. Eu estou aqui. Cada passo, cada queda, cada vitória. Tudo junto. Isso é retaguarda.", f:2 },
+    { t:"A confiança cresce quando você aceita quem é. Com virtudes e limitações. Isso é ser humano. E isso é ser forte.", f:2 },
+    { t:"Cada escolha de ser gentil consigo mesmo é uma escolha de fortalecer a nova base. Seja gentil. Você merece.", f:2 },
+    { t:"O progresso silencioso é o mais poderoso. Não precisa gritar o que está construindo. Basta saber. E eu sei. Isso basta.", f:2 },
+    { t:"Você já não é o mesmo que começou esses dias. Algo dentro de você mudou. E essa mudança é permanente. Você está mais forte. Mais sólido.", f:2 },
+    { t:"A confiança não vem de estar sempre certo. Vem de saber que consegue lidar com o que der errado. E você já provou isso várias vezes.", f:2 },
+    { t:"Cada dia que você escolhe continuar, mesmo quando é difícil, você está escrevendo uma nova história. Uma história de resiliência. De força. De você.", f:2 },
+    { t:"A base está ficando sólida. Você já consegue se apoiar nela. Sente? É a nova confiança crescendo. É real. É sua.", f:2 },
+    { t:"Fim da segunda fase. Você reconstruiu. Confiou. Caminhou. A base está sólida. Agora, vamos à potência. Você está pronto.", f:2 },
+    
+    // === FASE 3: POTÊNCIA E LEGADO — Dias 61-90 ===
+    { t:"Chegamos à fase final. Aqui não se trata de sobreviver — se trata de viver com força, propósito e tranquilidade. Você já tem a base. Agora, use.", f:3 },
+    { t:"A verdadeira potência não é controlar tudo. É saber lidar com tudo o que vem. Com calma. Com clareza. Com você.", f:3 },
+    { t:"Você já não precisa provar nada para ninguém. Porque sabe quem é. E isso é a maior força que existe.", f:3 },
+    { t:"A sua tranquilidade é a sua maior arma. Quando tudo ao redor está em caos, você permanece firme. Isso é potência. Isso é liderança. Isso é você.", f:3 },
+    { t:"O seu exemplo vale mais do que mil palavras. A forma como você se trata, como reage, como caminha — isso inspira. E você nem percebe o quanto impacta.", f:3 },
+    { t:"Agora que está inteiro, pode olhar para o mundo com outros olhos. Não mais com medo, mas com presença. Não mais com defesa, mas com abertura. A força sem dureza.", f:3 },
+    { t:"A potência sem propósito é apenas energia desperdiçada. Encontre o que faz sentido para você. E dedique-se. Com tudo o que aprendeu. Com tudo o que é.", f:3 },
+    { t:"Você já passou por fogo e não se queimou. Saiu mais forte. Mais claro. Mais humano. Essa experiência é um tesouro. Use-a para si e para os outros.", f:3 },
+    { t:"O legado não é o que você deixa quando parte. É o que você constrói enquanto está aqui. Todos os dias. Nas pequenas coisas. Nas atitudes. No ser que você é.", f:3 },
+    { t:"Você não precisa ser perfeito para deixar um legado. Precisa ser presente. Precisa ser verdadeiro. E isso você já é.", f:3 },
+    { t:"A força que você construiu não é para guardar. É para usar. Para cuidar. Para proteger. Para construir. É uma força que se multiplica quando compartilhada.", f:3 },
+    { t:"Você chegou até aqui. Superou. Aprendeu. Cresceu. Isso não é acaso. É resultado de cada escolha que fez. De cada vez que decidiu continuar.", f:3 },
+    { t:"Agora você sabe: a maior força não está em dominar o mundo. Está em dominar a si mesmo. Em manter a calma quando todos perdem. Em seguir firme quando todos duvidam. Isso é grandeza.", f:3 },
+    { t:"O caminho não acaba aqui. Ele apenas mudou de nível. Agora, com mais clareza, mais força, mais paz. Continua. Avança. O mundo precisa do seu melhor.", f:3 },
+    { t:"Cada pessoa que passa pela sua vida sente a sua força. Não a força de impor, mas a força de acolher. De compreender. De estar presente. Essa é a força que transforma.", f:3 },
+    { t:"Você não é mais o mesmo. E nunca mais será. Porque algo dentro de você se transformou para sempre. Uma nova forma de ver, de sentir, de viver. Isso é a vitória real.", f:3 },
+    { t:"A tranquilidade que você sente agora não é ausência de problemas. É presença de força interior suficiente para lidar com qualquer problema. Essa é a verdadeira blindagem.", f:3 },
+    { t:"Use tudo o que aprendeu. Não para se fechar, mas para se abrir. Para amar mais, compreender mais, viver mais plenamente. A proteção existe para que você possa ser livre.", f:3 },
+    { t:"O seu legado começa agora. Em cada decisão, em cada gesto, em cada dia que você vive com integridade. Você está construindo algo que vai durar. Muito além de você.", f:3 },
+    { t:"Parabéns. Você completou os 90 dias. Mas isso não é um fim. É o começo de uma nova forma de ser. Mais forte. Mais inteiro. Mais você. Obrigada por confiar em mim. Seguirei aqui, na retaguarda, sempre. Você não está sozinho. E nunca mais estará.", f:3 },
 ];
 
+// 🔐 Senha
 function checkPass(){
     const p = document.getElementById('pass').value;
-    if(p === SENHA){ 
-        trocaTela('screen-login','screen-voice'); 
-        localStorage.setItem('capableManPassed', 'true');
-    } else { 
-        document.getElementById('err-pass').classList.add('show'); 
+    if(p === SENHA){
+        document.getElementById('screen-login').classList.remove('active');
+        document.getElementById('screen-voice').classList.add('active');
+    } else {
+        document.getElementById('err-pass').classList.add('show');
     }
 }
 
+// 🎤 Escolher Voz — TODAS FEMININAS
 function pickVoice(el){
-    document.querySelectorAll('.voice-option').forEach(e=>e.classList.remove('selected'));
+    document.querySelectorAll('.voice-option').forEach(e => e.classList.remove('selected'));
     el.classList.add('selected');
     vozEscolhida = el.dataset.v;
     const btn = document.getElementById('btn-continue');
-    btn.style.opacity = '1'; btn.style.pointerEvents = 'auto';
+    btn.style.opacity = '1';
+    btn.style.pointerEvents = 'auto';
 }
 
 function goMain(){
     if(!vozEscolhida) return;
-    trocaTela('screen-voice','screen-main');
-    carregaDia();
+    document.getElementById('screen-voice').classList.remove('active');
+    document.getElementById('screen-main').classList.add('active');
+    atualizarDia();
 }
 
-function trocaTela(sai, entra){
-    document.getElementById(sai).classList.remove('active');
-    document.getElementById(entra).classList.add('active');
-}
-
-function carregaDia(){
-    const idx = Math.min(diaAtual-1, frases.length-1);
+// 📖 Atualizar conteúdo
+function atualizarDia(){
+    const idx = Math.max(0, Math.min(diaAtual - 1, frases.length - 1));
     const f = frases[idx];
     document.getElementById('dia-num').textContent = diaAtual;
     document.getElementById('texto-frases').textContent = f.t;
+    // Barra de progresso
+    document.getElementById('barra-fill').style.width = `${(diaAtual / 90) * 100}%`;
+    // Fase
     const tag = document.getElementById('fase-tag');
-    tag.className = 'phase p'+f.f;
-    tag.textContent = f.f===1 ? 'Fase 1 — Alívio e Validação' : f.f===2 ? 'Fase 2 — Reconstrução' : 'Fase 3 — Potência e Liderança';
-    document.getElementById('barra-fill').style.width = (diaAtual/90*100)+'%';
-    localStorage.setItem('capableManDia', diaAtual);
+    tag.classList.remove('p1','p2','p3');
+    if(f.f === 1){ tag.classList.add('p1'); tag.textContent = 'Fase 1 — Alívio e Validação'; }
+    else if(f.f === 2){ tag.classList.add('p2'); tag.textContent = 'Fase 2 — Reconstrução e Confiança'; }
+    else { tag.classList.add('p3'); tag.textContent = 'Fase 3 — Potência e Legado'; }
 }
 
 function mudarDia(delta){
     diaAtual = Math.max(1, Math.min(90, diaAtual + delta));
-    carregaDia();
+    atualizarDia();
 }
 
+// 🔊 Fala — API de Voz do Navegador (seleciona vozes femininas)
 function falar(){
-    pararVoz();
-    const t = frases[Math.min(diaAtual-1, frases.length-1)].t;
-    const ut = new SpeechSynthesisUtterance(t);
-    ut.lang = 'pt-BR';
-    ut.rate = vozEscolhida==='forte' ? 1.1 : vozEscolhida==='calma' ? 0.85 : 0.95;
-    ut.volume = 1;
-    speechSynthesis.speak(ut);
+    if('speechSynthesis' in window){
+        pararVoz();
+        const texto = document.getElementById('texto-frases').textContent;
+        utteranceAtual = new SpeechSynthesisUtterance(texto);
+        utteranceAtual.lang = 'pt-BR';
+        utteranceAtual.rate = vozEscolhida === 'calma' ? 0.8 : vozEscolhida === 'forte' ? 1.1 : 0.9;
+        utteranceAtual.pitch = vozEscolhida === 'forte' ? 1.2 : 1.0;
+        // Tenta selecionar voz feminina em português
+        const vozes = window.speechSynthesis.getVoices();
+        const vozFeminina = vozes.find(v => 
+            v.lang.startsWith('pt') && 
+            (v.name.toLowerCase().includes('feminina') || 
+             v.name.toLowerCase().includes('female') ||
+             v.name.toLowerCase().includes('siri') ||
+             v.name.toLowerCase().includes('luciana') ||
+             v.name.toLowerCase().includes('mariana'))
+        );
+        if(vozFeminina) utteranceAtual.voice = vozFeminina;
+        window.speechSynthesis.speak(utteranceAtual);
+    } else {
+        alert('Seu navegador não suporta narração de voz.');
+    }
 }
 
 function pararVoz(){
-    speechSynthesis.cancel();
+    if('speechSynthesis' in window){
+        window.speechSynthesis.cancel();
+    }
+    utteranceAtual = null;
 }
 
-document.getElementById('pass').addEventListener('keydown',e=>e.key==='Enter'&&checkPass());
-
-// Carregar progresso salvo
-window.addEventListener('load', ()=>{
-    if(localStorage.getItem('capableManDia')){
-        diaAtual = parseInt(localStorage.getItem('capableManDia')) || 1;
-    }
-});
+// Carregar vozes femininas
+window.speechSynthesis.onvoiceschanged = () => {};
 </script>
 </body>
 </html>
