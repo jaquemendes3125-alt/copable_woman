@@ -16,34 +16,30 @@
         input:focus { border-color: #38bdf8; }
         button { width: 100%; padding: 14px; font-size: 18px; font-weight: 600; border: none; border-radius: 10px; background: linear-gradient(135deg, #38bdf8, #0284c7); color: white; cursor: pointer; margin: 8px 0; }
         button:hover { opacity: 0.9; }
-        .voice-option { background: #0f172a; border: 2px solid #334155; border-radius: 12px; padding: 16px; margin: 10px 0; cursor: pointer; transition: all 0.2s; }
-        .voice-option:hover, .voice-option.selected { border-color: #38bdf8; background: #1e293b; }
-        .voice-option h3 { font-size: 18px; margin-bottom: 4px; }
-        .voice-option p { font-size: 14px; color: #94a3b8; }
-        .btn-small { width: auto; padding: 8px 16px; font-size: 14px; background: #38bdf822; color: #38bdf8; margin-top: 10px; }
+        .btn-small { width: auto; padding: 10px 20px; font-size: 16px; background: #38bdf822; color: #38bdf8; margin: 5px; border: 1px solid #38bdf844; }
+        .btn-small:hover { background: #38bdf833; }
+        .stop { background: linear-gradient(135deg, #f87171, #dc2626); color: white; border: none; }
         header { text-align: center; margin-bottom: 30px; }
         h1 { font-size: 28px; color: #38bdf8; margin-bottom: 8px; }
         .tag { color: #94a3b8; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
-        .day { font-size: 20px; margin: 10px 0; }
+        .day { font-size: 22px; margin: 12px 0; font-weight: 600; }
         .bar { width: 100%; height: 8px; background: #1e293b; border-radius: 4px; overflow: hidden; margin-bottom: 30px; }
         .fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #0284c7); width: 1%; transition: width 0.5s; }
-        .card { background: #1e293b; border-radius: 16px; padding: 24px; text-align: center; border: 1px solid #38bdf822; }
-        .card img { width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 20px; background: #334155; }
-        .phase { display: inline-block; padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 600; margin-bottom: 15px; }
+        .card { background: #1e293b; border-radius: 16px; padding: 30px 24px; text-align: center; border: 1px solid #38bdf822; margin-bottom: 20px; }
+        .phase { display: inline-block; padding: 8px 20px; border-radius: 20px; font-size: 15px; font-weight: 600; margin-bottom: 25px; }
         .p1 { background: #fbbf2422; color: #fbbf24; }
         .p2 { background: #38bdf822; color: #38bdf8; }
         .p3 { background: #4ade8022; color: #4ade80; }
-        .text { font-size: 20px; line-height: 1.8; font-style: italic; margin-bottom: 20px; }
-        .ctrls { display: flex; gap: 12px; justify-content: center; margin-top: 20px; }
-        .stop { background: linear-gradient(135deg, #f87171, #dc2626); }
+        .text { font-size: 21px; line-height: 1.9; font-style: normal; margin-bottom: 25px; color: #f1f5f9; }
+        .ctrls { display: flex; gap: 12px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
         .err { color: #f87171; text-align: center; margin-top: 10px; display: none; }
         .err.show { display: block; }
-        .nav-buttons { display: flex; gap: 10px; margin-top: 20px; }
-        .nav-btn { flex: 1; padding: 10px; font-size: 16px; background: #334155; }
+        .nav-buttons { display: flex; gap: 12px; margin-top: 25px; }
+        .nav-btn { flex: 1; padding: 12px; font-size: 16px; background: #334155; border: none; }
         .nav-btn:hover { background: #475569; }
         @media (max-width: 480px) {
-            .text { font-size: 18px; }
-            .card { padding: 20px; }
+            .text { font-size: 19px; }
+            .card { padding: 24px 20px; }
         }
     </style>
 </head>
@@ -61,40 +57,17 @@
     </div>
 </div>
 
-<!-- 🎤 Tela Voz — TODAS FEMININAS -->
-<div id="screen-voice" class="screen">
-    <div class="center">
-        <div class="box">
-            <h2>🎤 Escolha a Voz Guia — Vozes Femininas</h2>
-            <div class="voice-option" data-v="calma" onclick="pickVoice(this)">
-                <h3> Sofia — A Estratégica</h3>
-                <p>Voz feminina, tom firme, pausado, maduro — lógica e foco</p>
-            </div>
-            <div class="voice-option" data-v="forte" onclick="pickVoice(this)">
-                <h3> Helena — A Altiva</h3>
-                <p>Voz feminina, tom enérgico, decidido — força e coragem</p>
-            </div>
-            <div class="voice-option" data-v="profunda" onclick="pickVoice(this)">
-                <h3> Clara — A Acolhedoura</h3>
-                <p>Voz feminina, tom suave, caloroso — paz e acolhimento</p>
-            </div>
-            <button id="btn-continue" onclick="goMain()" style="opacity:0.5; pointer-events:none;">Continuar →</button>
-        </div>
-    </div>
-</div>
-
-<!-- 📖 Tela Principal -->
+<!-- 📖 Tela Principal — DIRETO, SEM IMAGEM, SEM ESCOLHA DE VOZ -->
 <div id="screen-main" class="screen">
     <header>
-        <p class="tag">Reconstrução Mental</p>
+        <p class="tag">90 Dias de Blindagem Mental</p>
         <h1>Capable Man</h1>
         <p class="day">Dia <span id="dia-num">1</span> de 90</p>
         <div class="bar"><div id="barra-fill" class="fill"></div></div>
     </header>
     <div class="card">
         <span id="fase-tag" class="phase p1">Fase 1 — Alívio e Validação</span>
-        < ✅ IMAGEM FEMININA -->
-        <img id="img-frases" src="https://images.unsplash.com/photo-1580489944-7938524edf98?w=600&h=400&fit=crop" alt= — Mulher, Retaguarda e Suporte">
+        <!-- ✅ SEM IMAGEM — SOMENTE O TEXTO -->
         <p id="texto-frases" class="text"></p>
         <div class="ctrls">
             <button class="btn-small" onclick="falar()">🔊 Ouvir</button>
@@ -109,11 +82,10 @@
 
 <script>
 const SENHA = "mente_forte";
-let vozEscolhida = null;
 let diaAtual = 1;
 let utteranceAtual = null;
 
-// 📚 Mente Positiva
+// 📚 Reconstrução Mental
 const frases = [
     // === FASE 1: ALÍVIO E VALIDAÇÃO — Dias 1-30 ===
     { t:"Percebi que o seu dia foi pesado. Não precisa me contar nada agora se não quiser. Toma um banho, descansa a cabeça e saiba que estou aqui com você para o que der e vier.", f:1 },
@@ -201,32 +173,16 @@ const frases = [
     { t:"Parabéns. Você completou os 90 dias. Mas isso não é um fim. É o começo de uma nova forma de ser. Mais forte. Mais inteiro. Mais você. Obrigada por confiar em mim. Seguirei aqui, na retaguarda, sempre. Você não está sozinho. E nunca mais estará.", f:3 },
 ];
 
-// 🔐 Senha
+// 🔐 Senha → DIRETO para tela principal, SEM escolha de voz
 function checkPass(){
     const p = document.getElementById('pass').value;
     if(p === SENHA){
         document.getElementById('screen-login').classList.remove('active');
-        document.getElementById('screen-voice').classList.add('active');
+        document.getElementById('screen-main').classList.add('active');
+        atualizarDia();
     } else {
         document.getElementById('err-pass').classList.add('show');
     }
-}
-
-// 🎤 Escolher Voz — TODAS FEMININAS
-function pickVoice(el){
-    document.querySelectorAll('.voice-option').forEach(e => e.classList.remove('selected'));
-    el.classList.add('selected');
-    vozEscolhida = el.dataset.v;
-    const btn = document.getElementById('btn-continue');
-    btn.style.opacity = '1';
-    btn.style.pointerEvents = 'auto';
-}
-
-function goMain(){
-    if(!vozEscolhida) return;
-    document.getElementById('screen-voice').classList.remove('active');
-    document.getElementById('screen-main').classList.add('active');
-    atualizarDia();
 }
 
 // 📖 Atualizar conteúdo
@@ -250,26 +206,31 @@ function mudarDia(delta){
     atualizarDia();
 }
 
-// 🔊 Fala — API de Voz do Navegador (seleciona vozes femininas)
+// 🔊 LEITURA — VOZ FEMININA FIXA, sem opções de escolha
 function falar(){
     if('speechSynthesis' in window){
         pararVoz();
         const texto = document.getElementById('texto-frases').textContent;
         utteranceAtual = new SpeechSynthesisUtterance(texto);
         utteranceAtual.lang = 'pt-BR';
-        utteranceAtual.rate = vozEscolhida === 'calma' ? 0.8 : vozEscolhida === 'forte' ? 1.1 : 0.9;
-        utteranceAtual.pitch = vozEscolhida === 'forte' ? 1.2 : 1.0;
-        // Tenta selecionar voz feminina em português
+        utteranceAtual.rate = 0.9;   // Tom equilibrado, feminino
+        utteranceAtual.pitch = 1.15; // Mais agudo → voz feminina
+        utteranceAtual.volume = 1;
+        
+        // 🔍 Seleciona automaticamente VOZ FEMININA em português
         const vozes = window.speechSynthesis.getVoices();
-        const vozFeminina = vozes.find(v => 
-            v.lang.startsWith('pt') && 
-            (v.name.toLowerCase().includes('feminina') || 
-             v.name.toLowerCase().includes('female') ||
-             v.name.toLowerCase().includes('siri') ||
-             v.name.toLowerCase().includes('luciana') ||
-             v.name.toLowerCase().includes('mariana'))
-        );
+        const vozFeminina = vozes.find(v => {
+            const nome = v.name.toLowerCase();
+            return v.lang.startsWith('pt') && (
+                nome.includes('feminina') || nome.includes('female') ||
+                nome.includes('luciana') || nome.includes('mariana') ||
+                nome.includes('siri') || nome.includes('camila') ||
+                nome.includes('gabriela') || nome.includes('letícia') ||
+                nome.includes('pt-br') || nome.includes('brazil')
+            );
+        });
         if(vozFeminina) utteranceAtual.voice = vozFeminina;
+        
         window.speechSynthesis.speak(utteranceAtual);
     } else {
         alert('Seu navegador não suporta narração de voz.');
@@ -283,7 +244,12 @@ function pararVoz(){
     utteranceAtual = null;
 }
 
-// Carregar vozes femininas
+// Enter para logar
+document.getElementById('pass').addEventListener('keydown', e => {
+    if(e.key === 'Enter') checkPass();
+});
+
+// Carregar vozes
 window.speechSynthesis.onvoiceschanged = () => {};
 </script>
 </body>
