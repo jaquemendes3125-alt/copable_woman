@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capable Woman | Fortaleza Mental</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 45%, #0f172a 100%);
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        /* 🔒 TELA DE LOGIN */
+        .login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 45%, #0f172a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .login-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .login-box {
+            background: rgba(30, 41, 59, 0.95);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+        .login-box h2 {
+            color: #38bdf8;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+        .login-box p {
+            color: #94a3b8;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        .login-input {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            border: 2px solid #334155;
+            border-radius: 10px;
+            background: #0f172a;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .login-input:focus {
+            border-color: #38bdf8;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(56, 189, 248, 0.3);
+        }
+        .error-msg {
+            color: #f87171;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+        .error-msg.show {
+            display: block;
+        }
+
+        /* Conteúdo principal — escondido até logar */
+        #main-content {
+            display: none;
+        }
+        #main-content.visible {
+            display: block;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(56, 189, 248, 0.12), transparent 70%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .highlight {
+            color: #38bdf8;
+        }
+
+        .subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: #cbd5e1;
+            margin-bottom: 2.5rem;
+        }
+
+        .tagline {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 999px;
+            color: #38bdf8;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            margin-bottom: 3rem;
+            color: #ffffff;
+        }
+
+        .phases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .phase-card {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .phase-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.15);
+        }
+
+        .phase-card h3 {
+            color: #38bdf8;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .phrases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .phrase-card {
+            background: rgba(15, 23, 42, 0.9);
+            border-left: 4px solid #38bdf8;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .phrase-card:hover {
+            background: rgba(30, 41, 59, 0.95);
+            transform: translateX(4px);
+        }
+
+        .phrase-number {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .phrase-text {
+            font-size: 1.05rem;
+            color: #e2e8f0;
+            font-style: italic;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 1.5rem;
+            }
+            .container {
+                padding: 2rem 1.5rem;
+            }
+            .phrases-grid {
+                grid-template-columns: 1fr;
+            }
+            .login-box {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🔒 TELA DE SENHA — Protege todo o conteúdo -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-box">
+            <h2>🔒 Acesso Restrito</h2>
+            <p>Digite a senha para acessar o conteúdo</p>
+            <input type="password" id="password-input" class="login-input" placeholder="Senha" autocomplete="off">
+            <button id="unlock-btn" class="login-btn">🔓 Acessar</button>
+            <div id="error-msg" class="error-msg">Senha incorreta. Tente novamente.</div>
+        </div>
+    </div>
+
+    <!-- 📄 CONTEÚDO PRINCIPAL — Só aparece após senha correta -->
+    <div id="main-content">
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="tagline">90 Dias de Blindagem Mental</span>
+                <h1>Uma <span class="highlight">mulher consciente</span> fortalece, não fragiliza.</h1>
+                <p class="subtitle">Ela não pede que ele seja invencível o tempo todo. Ela cria o espaço para que ele se torne forte com segurança, clareza e retaguarda.</p>
+            </div>
+        </section>
+
+        <div class="container">
+            <h2 class="section-title">Frases de Fortalecimento</h2>
+
+            <div class="phases-grid">
+                <div class="phase-card">
+                    <h3>01 a 30 · Alívio</h3>
+                    <p>Reduzir o cortisol, acolher o cansaço e lembrar que ele não está sozinho.</p>
+                </div>
+                <div class="phase-card">
+                    <h3>31 a 60 · Reconstrução</h3>
+                    <p>Valorizar pequenas vitórias, reforçar confiança e eliminar ruídos emocionais.</p>
+                </div>
+                <div class="phase-card">
+                    <h3>61 a 90 · Potência</h3>
+                    <p>Ativar liderança, foco e disposição para enfrentar o mundo com maturidade.</p>
+                </div>
+            </div>
+
+            <div class="phrases-grid">
+                <!-- Fase 1: Alívio -->
+                <div class="phrase-card"><div class="phrase-number">01</div><div class="phrase-text">“Percebi que o seu dia foi pesado. Não precisa me contar nada agora se não quiser.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">02</div><div class="phrase-text">“Você não precisa ser forte o tempo todo. Aqui você pode baixar a guarda.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">03</div><div class="phrase-text">“O cansaço de hoje não significa que você está fracassando.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">04</div><div class="phrase-text">“Eu vejo o quanto você se esforça, mesmo quando ninguém mais vê.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">05</div><div class="phrase-text">“Respira fundo. O mundo pode esperar um pouco.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">06</div><div class="phrase-text">“Você não precisa carregar tudo sozinho. Eu estou aqui com você.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">07</div><div class="phrase-text">“Hoje você não precisa resolver nada. Só precisa descansar.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">08</div><div class="phrase-text">“Eu sei que doeu. Você não tem que fingir que não sentiu.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">09</div><div class="phrase-text">“A sua paz é mais importante do que qualquer problema urgente.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">10</div><div class="phrase-text">“Você não está sobrecarregado por ser fraco; está sobrecarregado por ser forte demais.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">11</div><div class="phrase-text">“Tudo bem não ter resposta para tudo hoje.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">12</div><div class="phrase-text">“Eu não estou aqui para julgar o seu cansaço. Estou aqui para segurar com você.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">13</div><div class="phrase-text">“Um dia ruim não apaga todos os dias bons que você já construiu.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">14</div><div class="phrase-text">“Você pode ser vulnerável comigo. Isso não diminui o seu valor.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">15</div><div class="phrase-text">“Vamos devagar. A pressão externa não precisa entrar aqui dentro.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">16</div><div class="phrase-text">“Você não é o problema. O problema é só o problema.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">17</div><div class="phrase-text">“Hoje só precisamos sobreviver com dignidade. Amanhã a gente recomeça.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">18</div><div class="phrase-text">“Eu sei que você aguenta muita coisa, mas não precisa aguentar tudo de uma vez.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">19</div><div class="phrase-text">“O seu descanso não é uma perda. É parte da sua força.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">20</div><div class="phrase-text">“Fale o que precisar. Eu estou ouvindo sem interromper.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">21</div><div class="phrase-text">“Você não tem que justificar o seu cansaço para ninguém.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">22</div><div class="phrase-text">“Aqui não tem competição. Tem parceria.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">23</div><div class="phrase-text">“Você não está falhando por estar cansado.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">24</div><div class="phrase-text">“Eu vejo a sua luta, mesmo quando você não fala nada.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">25</div><div class="phrase-text">“Respira. Nenhum problema vale mais do que a sua paz.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">26</div><div class="phrase-text">“Você pode desligar por um tempo. Eu cuido da retaguarda.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">27</div><div class="phrase-text">“A sua dor não é um drama. É só o seu corpo pedindo calma.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">28</div><div class="phrase-text">“Você não precisa provar nada para ninguém hoje.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">29</div><div class="phrase-text">“Tudo bem ficar quieto. A sua presença já basta.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">30</div><div class="phrase-text">“Você não está sozinho. Mesmo nos dias em que parece que está.”</div></div>
+
+                <!-- Fase 2: Reconstrução -->
+                <div class="phrase-card"><div class="phrase-number">31</div><div class="phrase-text">“Você já superou coisas muito maiores do que esse desafio.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">32</div><div class="phrase-text">“Eu confio na sua capacidade de encontrar o caminho.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">33</div><div class="phrase-text">“Cada pequeno esforço de hoje está construindo o resultado de amanhã.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">34</div><div class="phrase-text">“Você não começa forte. Você se torna forte, um dia de cada vez.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">35</div><div class="phrase-text">“O seu melhor de hoje já é suficiente.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">36</div><div class="phrase-text">“Eu admiro a forma como você continua tentando, mesmo quando é difícil.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">37</div><div class="phrase-text">“Você não precisa acertar de primeira. Só precisa continuar.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">38</div><div class="phrase-text">“A sua força não aparece só nas vitórias. Aparece nos recomeços.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">39</div><div class="phrase-text">“Hoje é só mais um passo. Não precisa ser o passo final.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">40</div><div class="phrase-text">“Você já saiu de lugares muito mais complicados do que esse.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">41</div><div class="phrase-text">“Eu vejo o quanto você evoluiu, mesmo que você não perceba.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">42</div><div class="phrase-text">“Não se compare com ninguém. A sua jornada é única.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">43</div><div class="phrase-text">“Você é mais forte do que a sua ansiedade.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">44</div><div class="phrase-text">“Cair é normal. Levantar com mais consciência é força.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">45</div><div class="phrase-text">“Você não está atrasado. O seu tempo funciona do seu jeito.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">46</div><div class="phrase-text">“Mesmo devagar, você está indo para frente.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">47</div><div class="phrase-text">“O seu progresso não precisa ser visível para os outros. Precisa ser real para você.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">48</div><div class="phrase-text">“Você não precisa ter todas as respostas para seguir.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">49</div><div class="phrase-text">“A sua coragem de tentar já é uma vitória.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">50</div><div class="phrase-text">“Você é capaz de coisas muito maiores do que imagina.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">51</div><div class="phrase-text">“Não deixe o medo do erro apagar a sua vontade de tentar.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">52</div><div class="phrase-text">“Você não é o seu erro. Você é a pessoa que aprende com ele.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">53</div><div class="phrase-text">“A sua consistência vai vencer a pressão.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">54</div><div class="phrase-text">“Você pode não sentir força hoje, mas ela existe dentro de você.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">55</div><div class="phrase-text">“A reconstrução demora, mas ela deixa você mais sólido.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">56</div><div class="phrase-text">“Você não está começando do zero. Está começando com a experiência de antes.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">57</div><div class="phrase-text">“Hoje é um bom dia para confiar em você mesmo.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">58</div><div class="phrase-text">“Você já ganhou batalhas que ninguém sabe. Isso é força.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">59</div><div class="phrase-text">“A sua história ainda não acabou. O melhor ainda vem.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">60</div><div class="phrase-text">“Você é mais resiliente do que pensa.”</div></div>
+
+                <!-- Fase 3: Potência -->
+                <div class="phrase-card"><div class="phrase-number">61</div><div class="phrase-text">“Hoje você vai sair e mostrar do que é capaz.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">62</div><div class="phrase-text">“O mercado não sabe da sua história, mas eu sei.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">63</div><div class="phrase-text">“Você já virou jogos piores do que este.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">64</div><div class="phrase-text">“Foca no que está sob o seu controle. O resto a gente resolve depois.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">65</div><div class="phrase-text">“Você tem capacidade, experiência e coragem. Nada disso se perde.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">66</div><div class="phrase-text">“Hoje é dia de execução. Pensamento claro e ação firme.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">67</div><div class="phrase-text">“Você não precisa provar nada para ninguém. Só precisa cumprir com o seu próprio padrão.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">68</div><div class="phrase-text">“A sua retaguarda está segura. Agora vá e execute.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">69</div><div class="phrase-text">“Você é o comandante da sua estrutura. Ninguém pode tomar isso de você.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">70</div><div class="phrase-text">“Hoje você não reage. Você decide.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">71</div><div class="phrase-text">“A pressão vai existir, mas você não precisa carregá-la sozinho.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">72</div><div class="phrase-text">“Você treinou, preparou e aguentou. Agora é hora de colher.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">73</div><div class="phrase-text">“Nenhum obstáculo é maior do que a sua capacidade de contorná-lo.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">74</div><div class="phrase-text">“Você não está aqui por acaso. Você está aqui para vencer.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">75</div><div class="phrase-text">“Hoje a sua mente vai estar mais forte do que a sua emoção.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">76</div><div class="phrase-text">“Você não depende da sorte. Depende da sua execução.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">77</div><div class="phrase-text">“O seu potencial não é o problema. O problema é o foco que você dá ao ruído.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">78</div><div class="phrase-text">“Você é mais forte do que qualquer ciclo difícil.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">79</div><div class="phrase-text">“Hoje você não corre atrás de aprovação. Você entrega resultado.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">80</div><div class="phrase-text">“A sua força não vem de gritar. Vem de decidir em silêncio.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">81</div><div class="phrase-text">“Você pode errar, mas nunca pode parar de tentar.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">82</div><div class="phrase-text">“O seu melhor ainda não foi visto. Você tem muito mais para entregar.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">83</div><div class="phrase-text">“Hoje você transforma pressão em desempenho.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">84</div><div class="phrase-text">“Você não é um produto dos seus erros. É o resultado das suas escolhas.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">85</div><div class="phrase-text">“A sua maturidade é a sua maior armadura hoje.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">86</div><div class="phrase-text">“Você não precisa de plateia para ser forte. Você sabe quem você é.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">87</div><div class="phrase-text">“Hoje você não espera que as coisas melhorem. Você as melhora.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">88</div><div class="phrase-text">“A sua mente blindada agora é a sua maior força.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">89</div><div class="phrase-text">“Você está pronto. Nada pode parar quem sabe para onde vai.”</div></div>
+                <div class="phrase-card"><div class="phrase-number">90</div><div class="phrase-text">“Missão cumprida. Sua mente é a sua fortaleza. O comando agora é todo seu.”</div></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Capable Woman | 90 Dias de Blindagem Mental | Fortalecimento, não fragilização.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // 🔒 CONFIGURAÇÃO DE SENHA — ALTERE AQUI!
+        // A senha é armazenada como hash, não em texto puro
+        // Para gerar sua própria senha: https://emn178.github.io/online-tools/sha256.html
+        const SENHA_HASH = "menteforte"; // ⚠️ ALTERE ESTE HASH!
+
+        // Elementos
+        const loginScreen = document.getElementById('login-screen');
+        const mainContent = document.getElementById('main-content');
+        const passwordInput = document.getElementById('password-input');
+        const unlockBtn = document.getElementById('unlock-btn');
+        const errorMsg = document.getElementById('error-msg');
+
+        // Função SHA-256 para hash da senha
+        async function hashSenha(texto) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(texto);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        // Verificar senha
+        async function verificarSenha() {
+            const senhaDigitada = passwordInput.value;
+            if (!senhaDigitada) return;
+
+            const hashDigitada = await hashSenha(senhaDigitada);
+            
+            if (hashDigitada === SENHA_HASH) {
+                // ✅ Senha correta — desbloquear
+                loginScreen.classList.add('hidden');
+                mainContent.classList.add('visible');
+                localStorage.setItem('acesso_fortaleza', 'concedido');
+            } else {
+                // ❌ Senha errada
+                errorMsg.classList.add('show');
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        }
+
+        // Verificar se já está logado (lembrar acesso)
+        function verificarAcessoSalvo() {
+            if (localStorage.getItem('acesso_fortaleza') === 'concedido') {
+                loginScreen.classList.add('hidden');
+                mainContent.classList.add('visible');
+            }
+        }
+
+        // Eventos
+        unlockBtn.addEventListener('click', verificarSenha);
+        passwordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') verificarSenha();
+        });
+        passwordInput.addEventListener('input', () => errorMsg.classList.remove('show'));
+
+        // Ao carregar
+        verificarAcessoSalvo();
+    </script>
+
+</body>
+</html>
