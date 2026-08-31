@@ -197,7 +197,7 @@ function falar(){
     utteranceAtual = new SpeechSynthesisUtterance(texto);
     utteranceAtual.lang = 'pt-BR';
     utteranceAtual.rate = 0.85;
-    utteranceAtual.pitch = 1.3; // 🔊 TOM ALTO = voz feminina garantida
+    utteranceAtual.pitch = 1; // 🔊 TOM CALMO = voz feminina garantida
     utteranceAtual.volume = 1;
 
     const vozes = window.speechSynthesis.getVoices();
