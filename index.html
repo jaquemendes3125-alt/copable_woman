@@ -407,9 +407,8 @@
     </div>
 
     <script>
-        // 🔒 CONFIGURAÇÃO DE SENHA — ALTERE AQUI!
-        // A senha é armazenada como hash, não em texto puro
-        // Para gerar sua própria senha: "menteforte" SENHA_HASH = "menteforte"; // ⚠️ ALTERE ESTE HASH!
+        // 🔒 SENHA SIMPLES — Altere aqui!
+        const SENHA_CORRETA = "mente_forte"; // ← Mude a senha quando quiser!
 
         // Elementos
         const loginScreen = document.getElementById('login-screen');
@@ -418,23 +417,11 @@
         const unlockBtn = document.getElementById('unlock-btn');
         const errorMsg = document.getElementById('error-msg');
 
-        // Função SHA-256 para hash da senha
-        async function hashSenha(texto) {
-            const encoder = new TextEncoder();
-            const data = encoder.encode(texto);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-
         // Verificar senha
-        async function verificarSenha() {
+        function verificarSenha() {
             const senhaDigitada = passwordInput.value;
-            if (!senhaDigitada) return;
-
-            const hashDigitada = await hashSenha(senhaDigitada);
             
-            if (hashDigitada === SENHA_HASH) {
+            if (senhaDigitada === SENHA_CORRETA) {
                 // ✅ Senha correta — desbloquear
                 loginScreen.classList.add('hidden');
                 mainContent.classList.add('visible');
